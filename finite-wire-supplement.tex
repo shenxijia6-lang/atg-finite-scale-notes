@@ -1,0 +1,472 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.18in,textheight=8.86in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{174C6D}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tr}{\mathsf T}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\im}{im}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\one}{\mathbf 1}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[1]
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\hypersetup{pdftitle={Equality and finite wire costs on three sites},
+  pdfauthor={},pdfsubject={Supplementary results on finite shared indices}}
+\title[Equality and finite wire costs]{Equality and finite wire costs on three sites}
+\date{Supplementary working draft, December 2026}
+\keywords{Tensor restriction, geometric rank, exact subrank, diagonal tensor}
+\begin{document}
+\begin{abstract}
+We study the cost of producing a diagonal tensor at three Euclidean
+sites from pairwise shared indices. For $N=mK$ labels and at most
+$m$ summands, equality at the path cost forces the outputs to be the
+blocks of an ordered partition into sets of size $K$. This remains
+true in an explicit neighborhood of collinearity. For a single exact
+restriction with four labels the minimum is twice the sum of the
+two shortest edge lengths. A separate three-label calculation gives
+the exact effect of a half-unit error budget in a specified model.
+\end{abstract}
+\maketitle
+
+\section{The model and the equality question}\label{sec:setting}
+Can cancellation hide non-diagonal terms in an optimal decomposition
+of a diagonal tensor? We answer this for nearly collinear sites.
+
+We use the model of \cite[\S1.1]{ATG}. Fix three distinct sites
+$A,B,C$ in the plane. Write $[N]=\{1,\ldots,N\}$ and use logarithms
+to base two. A wire is a pair of sites carrying $\sum_{i=1}^w e_i\otimes e_i$
+for a positive integer width $w$. Parallel wires merge by identifying
+their joint index at both endpoints. With widths $x,y,z$ on
+$AC,BC,AB$, respectively, a product of wires is
+\begin{equation}\label{eq:input}
+ W(x,y,z)=\sum_{\alpha\in[x],\,\beta\in[y],\,s\in[z]}
+   e_{\alpha s}\otimes e_{\beta s}\otimes e_{\alpha\beta}.
+\end{equation}
+A width of one represents an absent edge. An output term $Z_i$ is
+the image of such a product under a tensor product of three complex
+linear maps, one per site, each with codomain $\C^N$. The maps may
+mix all coordinates at their own site. Each term has its own widths
+and maps, and its cost is
+\[
+ c_i=|AC|\log x_i+|BC|\log y_i+|AB|\log z_i.
+\]
+For an integer $m\ge1$ the exact problem minimizes $\max_i c_i$
+over
+\begin{equation}\label{eq:decomposition}
+ D_N=\sum_{j=1}^N e_j^{\otimes3}=\sum_{i=1}^s Z_i,\qquad 1\le s\le m .
+\end{equation}
+The summands have a common output space. A path of width $N$ on
+two edges gives a feasible term by matching the two labels at the
+common site. All lengths are positive, so any fixed upper bound on
+cost leaves finitely many width lists. The minimum is attained.
+
+\subsection{The rigidity statement}
+Take $A=(0,0)$, $B=(1,0)$, $C=(a,h)$ with $0<a<1$. Put
+\[
+ l=|AC|,\quad r=|BC|,\quad
+ \delta=(l+r-1)/2,\quad \mu=\min(a,1-a).
+\]
+
+\begin{theorem}[Ordered blocks]\label{thm:blocks}
+Let $m,K\ge1$ be integers, $N=mK$, and
+$0\le\delta\le\mu/(20K)$. The minimum in \eqref{eq:decomposition}
+is $(l+r)\log K$. If every $c_i\le(l+r)\log K$, then $s=m$,
+all triples of widths are $(K,K,1)$, and there is a unique ordered
+partition $[N]=I_1\sqcup\cdots\sqcup I_m$ with
+\begin{equation}\label{eq:blocks}
+ |I_i|=K,\qquad Z_i=\sum_{j\in I_i}e_j^{\otimes3}\quad (1\le i\le m).
+\end{equation}
+Conversely every such partition is realized at the minimum.
+Uniqueness is for the given ordered outputs.
+\end{theorem}
+
+\section{Recovering the blocks}\label{sec:slices}
+The cost bound must control the dimensions at both endpoints.
+On the line, the all-ones slice will force both dimensions to equal
+$K$. Recovering the block itself uses all coordinate slices.
+Off the line we will also have to bound the wire that bypasses $C$.
+
+Contract $Z_i$ at $C$ with a covector $t=(t_j)_{j=1}^N$ and view
+the result as an $N$ by $N$ matrix $Z_i(t)$ with row index at $A$.
+The maps at $A,B$ have matrices $A_i,B_i$ with $x_i z_i,y_i z_i$
+columns, respectively. From \eqref{eq:input},
+\begin{equation}\label{eq:slices}
+ Z_i(t)=A_i\big(M_i(t)\otimes I_{z_i}\big) B_i^{\tr},
+ \qquad \sum_i Z_i(t)=\diag(t).
+\end{equation}
+The entries of the $x_i$ by $y_i$ matrix $M_i(t)$ pair $t$ with the
+columns of the map at $C$. Transposition here is bilinear, with no
+complex conjugation.
+
+\begin{lemma}\label{lem:blocks}
+Suppose \eqref{eq:decomposition} holds with $s=m$, $N=mK$, and
+$x_i z_i=y_i z_i=K$ for every $i$. Then \eqref{eq:blocks} holds
+for a unique ordered partition, and $z_i=1$ for every $i$.
+\end{lemma}
+
+\begin{proof}
+Let $U_i=\im A_i$ and $V_i=\im B_i$. Since the sum in
+\eqref{eq:slices} at $t=\one$ is the identity, its columns span
+$\C^N$ and belong to $\sum_i U_i$. Its transposed rows likewise
+belong to $\sum_i V_i$ and span $\C^N$. Each space has dimension at
+most $K$ and $N=mK$, so both sums are direct and every space has
+dimension $K$. In particular $A_i,B_i$ are injective.
+
+Let $P_i,Q_i$ be the algebraic projections onto $U_i,V_i$ along
+the other summands of their respective decompositions. Applying
+these projections to \eqref{eq:slices} gives
+\begin{equation}\label{eq:projection}
+ P_i\diag(t)=Z_i(t)=\diag(t)Q_i^{\tr}.
+\end{equation}
+At $t=\one$ we obtain $P_i=Q_i^{\tr}$. Hence $P_i$ commutes with
+every diagonal matrix, in particular each coordinate projection.
+It is diagonal and idempotent, with $K$ entries equal to one and
+all other entries zero. Since $\sum_i P_i=I_N$, the supports form
+an ordered partition. Equation~\eqref{eq:projection} on the
+coordinate covectors gives exactly \eqref{eq:blocks}, and
+$P_i=Z_i(\one)$ determines the support uniquely.
+
+For a label in $I_i$, its coordinate slice in $Z_i$ has rank one.
+Multiplication on the left by the injection $A_i$ and on the right
+by the surjection $B_i^{\tr}$ preserves the rank of the middle
+matrix in \eqref{eq:slices}. A nonzero entry of $M_i(t)$ contributes
+a nonsingular $z_i$ by $z_i$ submatrix of $M_i(t)\otimes I_{z_i}$.
+Thus $z_i=1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:blocks} on the line]
+Put $p_i=x_i z_i$, $q_i=y_i z_i$ and
+$r_i=\rk Z_i(\one)$. For $h=0$ we have
+$2^{c_i}=p_i^a q_i^{1-a}$, so
+\[
+ mK=N\le\sum_i r_i\le\sum_i\min(p_i,q_i)
+ \le\sum_i p_i^a q_i^{1-a}\le sK\le mK.
+\]
+Equality throughout forces $s=m$. Each term in each difference is
+nonnegative, and the weights $a,1-a$ are positive. Hence
+$p_i=q_i=K$ for every $i$. Lemma~\ref{lem:blocks} gives the assertion
+about the outputs and forces $x_i=y_i=K$.
+
+For the converse, choose a bijection $[K]\to I_i$ in each term.
+Use it at both endpoints to relabel the $K$ incoming basis vectors.
+At $C$ discard unequal pairs and send equal pairs to the same
+relabeling. This realizes \eqref{eq:blocks} at cost $(l+r)\log K$
+for every $h$. The forced widths rule out a smaller maximum cost.
+\end{proof}
+
+
+\newpage
+\section{The same equality off the line}\label{sec:capacity}
+For a triple of positive widths define the integer
+\begin{equation}\label{eq:g}
+ g(x,y,z)=\min_{0\le j\le\min(x,z),\ j\in\Z}
+      \big\{(x-j)(z-j)+jy\big\}.
+\end{equation}
+The expression comes from stratifying $XY=0$ by the rank of $X$,
+as in the geometric rank calculation of Kopparty, Moshkovitz and
+Zuiddam \cite[Theorem~17]{KMZ}. We include the needed
+inequality for sums with a common output, over $\C$.
+
+\begin{lemma}\label{lem:capacity}
+Every exact decomposition \eqref{eq:decomposition} satisfies
+$N\le\sum_i g(x_i,y_i,z_i)$.
+\end{lemma}
+
+\begin{proof}
+For a homogeneous quotient $R$ of a polynomial ring in finitely many
+variables, let $H_R(t)=\sum_{k\ge0}\dim_{\C}(R_k)t^k$ for $0<t<1$.
+The polynomial ring bounds this series from above. Imposing a
+homogeneous linear relation $f=0$ gives
+\begin{equation}\label{eq:linear}
+ H_{R/(f)}(t)\ge(1-t)H_R(t),
+\end{equation}
+since the dimension lost in degree $k$ is at most $\dim R_{k-1}$,
+the dimension of the domain of multiplication by $f$ in that degree.
+Take $R_{-1}=0$.
+
+For each term introduce disjoint arrays of variables $X_i,Y_i$
+of sizes $x_i$ by $z_i$ and $z_i$ by $y_i$. Let $R$ be the quotient
+by the entries of all $X_iY_i$ and write
+$P=\sum_i z_i(x_i+y_i)$, $G_*=\sum_i g(x_i,y_i,z_i)$.
+We claim $H_R(t)\ge(1-t)^{-(P-G_*)}$. For one term omit subscripts.
+Choose a minimizing $j$ in \eqref{eq:g}. For $j>0$, take
+\[
+ X=\begin{pmatrix}U&V\\ W'&W'U^{-1}V\end{pmatrix},\qquad
+ Y=\begin{pmatrix}-U^{-1}VB'\\ B'\end{pmatrix}
+\]
+with $U$ an invertible $j$ by $j$ matrix, $V$ of size $j$ by $z-j$,
+$W'$ of size $x-j$ by $j$ and $B'$ of size $z-j$ by $y$.
+Then $XY=0$. The free entries of $U,V,W',B'$ are actual coordinates
+of $X,Y$ and vary over a nonempty open set of dimension
+\[
+  j(x+z-j)+(z-j)y=z(x+y)-g(x,y,z).
+\]
+Empty blocks are allowed. If $j=0$, use $X=0$ and arbitrary $Y$.
+A polynomial in the free entries that vanishes on the indicated open
+set is zero. This holds simultaneously for all terms by taking
+the product of the open sets. Thus all monomials in those $P-G_*$
+coordinates are linearly independent in $R$, proving the claim.
+
+Now adjoin $2N$ variables $u,v$ for the two output covectors at
+$A,B$. This multiplies the series by $(1-t)^{-2N}$. Impose the
+$P$ linear relations setting $X_i,Y_i$ to the arrays obtained by
+pulling these covectors back through $A_i,B_i$, with the second
+array indexed by $(s,\beta)$. By \eqref{eq:input}, each coordinate
+of the total contraction at $C$ is a linear combination of the
+resulting product entries. Eliminating $X_i,Y_i$ gives the quotient
+in $u,v$ by all those entries. Replacing their ideal by the smaller
+ideal generated by the output coordinates can only increase the
+series. By \eqref{eq:decomposition} the latter coordinates are
+exactly $u_jv_j$, $j\in[N]$. Repeated use of \eqref{eq:linear} gives
+\[
+ (1-t)^{-(2N-G_*)}
+ \le H_{\C[u,v]/(u_1v_1,\ldots,u_Nv_N)}(t)
+ =\left(\frac{1+t}{1-t}\right)^N .
+\]
+Indeed, for each pair $u_j,v_j$ the allowed monomials are the
+constant and the positive powers of either variable. Multiplying
+by $(1-t)^N$ gives $(1-t)^{G_*-N}\le(1+t)^N$. Letting $t$ increase
+to one rules out $G_*<N$.
+\end{proof}
+
+\begin{lemma}\label{lem:bridge}
+For $K\in\Z_{\ge1}$ with $g(x,y,z)\ge K$ we have $xz,yz,xy\ge K$.
+Writing
+$u=\log(xz/K)$, $v=\log(yz/K)$, we have
+\begin{equation}\label{eq:z}
+ \log z\le6K(u+v).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In \eqref{eq:g}, $j=0$ and $j=\min(x,z)$ give the three product
+inequalities. Hence $u,v\ge0$ and $u+v\ge\log(z^2/K)$. If $z=1$
+we are done. Assume $z\ge2$ and put $\rho=z^2/K$.
+When $z\le2x$, the choice $j=\floor{z/2}$ gives
+\[
+ K\le x(z-j)+jy-j(z-j)
+ \le\max(xz,yz)-\floor{z^2/4}.
+\]
+Here the first two terms form a convex combination of $xz,yz$,
+and $\floor{z^2/4}\ge z^2/5$ by separating even and odd $z$.
+When $z>2x$, we have $yz>2xy\ge2K$. In both cases
+\[
+ u+v\ge\log(1+\min(\rho/5,1))\ge\min(\rho,1)/10,
+\]
+using $\log(1+t)\ge t$ on $[0,1]$ by concavity.
+If $\rho\le1$, then $6K(u+v)\ge3z^2/5\ge\log z$ because
+$\log z\le z\le z^2/2$. If $\rho\ge1$, then $u+v\ge1/10$,
+so $2\log z\le\log K+u+v\le11K(u+v)$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:blocks}]
+Suppose $0<\delta\le\mu/(20K)$. Consider any term with
+$g(x,y,z)\ge K$. Its cost satisfies, by Lemma~\ref{lem:bridge},
+\[
+ c-(l+r)\log K
+ =lu+rv-2\delta\log z
+ \ge(\mu-12K\delta)(u+v).
+\]
+The coefficient is positive, including at the upper endpoint.
+The budget forces $u=v=0$, then $z=1$ by \eqref{eq:z}, and
+$x=y=K$. In particular $g(K,K,1)=K$. Thus every summand has
+$g\le K$, and any summand attaining $K$ has these widths.
+Lemma~\ref{lem:capacity} gives
+$N\le\sum_i g(x_i,y_i,z_i)\le sK\le mK=N$, so all terms attain
+$K$ and $s=m$. Lemma~\ref{lem:blocks} and the path construction
+finish the proof.
+\end{proof}
+
+
+\section{A full endpoint and four output labels}\label{sec:fourlabels}
+
+The condition in Lemma~\ref{lem:capacity} is necessary. To see why
+it can fail to be sufficient for a single term, consider an endpoint
+whose input dimension already equals the output dimension.
+
+\begin{lemma}\label{lem:end}
+Let $x,y,z,N$ be positive integers and $yz=N$. A single restriction
+of $W(x,y,z)$ to $D_N$ exists if and only if $x\ge N$.
+\end{lemma}
+
+\begin{proof}
+Regard the $B$ coordinate as a row index and the other two
+coordinates jointly as a column index. This flattening of $D_N$
+has rank $N$. The map at $B$ is square of size $N$ and must
+therefore be invertible. Write the coefficients for output
+$i$ at $A$ as a $z$ by $x$ matrix $P_i$ indexed by $(s,\alpha)$,
+and those for output $j$ at $C$ as an $x$ by $y$ matrix $Q_j$ indexed
+by $(\alpha,\beta)$. Before applying the map at $B$, the vector at
+$B$ for these two outputs is $P_iQ_j$ arranged as a vector. Therefore
+\[
+ P_iQ_j=0\quad(i\ne j),\qquad P_iQ_i\ne0 .
+\]
+Choose $v_i\in\im Q_i$ with $P_iv_i\ne0$. Applying $P_j$ to a
+linear relation among the $v_i$ shows that its $j$th coefficient
+vanishes, so $\C^x$ contains $N$ independent vectors.
+
+Conversely, identify $[N]$ with $[z]\times[y]$. Encode the pair
+$(s,\beta)$ by one of the first $N$ labels of the $AC$ wire. At $B$
+output the pair observed there. At $A$ compare the first component
+of the encoded pair with the $AB$ label and at $C$ compare the
+second component with the $BC$ label. Each site outputs the encoded
+pair on agreement and zero otherwise. Send unused $AC$ labels to
+zero. Exactly one input triple survives for each pair, with the same
+output at all three sites.
+\end{proof}
+
+In particular $g(3,2,2)=\min\{6,4,4\}=4$, yet the widths $(3,2,2)$
+cannot produce $D_4$ by one restriction.
+
+\begin{theorem}[Four labels on three sites]\label{thm:four}
+For any three distinct sites, order the edge lengths
+$d_1\le d_2\le d_3$ and denote the corresponding widths by
+$w_1,w_2,w_3$. The minimum cost for one exact restriction to $D_4$
+is $2(d_1+d_2)$. If $d_2<d_3$, the unique minimizing widths in this
+order are $(4,4,1)$. If $d_2=d_3$, both $(4,4,1)$ and $(4,2,2)$
+attain the minimum.
+\end{theorem}
+
+\begin{proof}
+The first two edges with width four give the path upper bound. For
+any feasible input, every pair of widths has product at least four
+by the rank of the corresponding one-site flattening. If some pair
+has product four, apply Lemma~\ref{lem:end} at its common site to
+see that the remaining width is at least four. If all pair products
+exceed four, a smallest width of one forces both others to be at
+least five. A smallest width of two forces both others to be at least
+three. The remaining case has all widths at least three. Thus in
+every case $w_1w_2w_3\ge16$. In the original length order,
+\begin{align*}
+ c &= d_1\log(w_1w_2w_3)+(d_2-d_1)\log(w_2w_3)+(d_3-d_2)\log w_3\\
+   &\ge 4d_1+2(d_2-d_1)=2(d_1+d_2).
+\end{align*}
+If $d_2<d_3$, equality forces $w_3=1$, hence $w_1,w_2\ge4$.
+Positivity of $d_1,d_2$ then gives $w_1=w_2=4$. If $d_2=d_3$,
+use the converse of Lemma~\ref{lem:end} at the common site of the
+last two edges to realize $(4,2,2)$ with cost $2d_1+d_2+d_3$.
+\end{proof}
+
+For example, take $a=h/10$ with $0<h\le20/101$. Then
+$l^2=101h^2/100$ and $r^2=1-h/5+101h^2/100$. For $0<h<20/101$
+both lengths are less than one, so the unique minimizing widths on
+$AC,BC,AB$ are $(4,4,1)$. At $h=20/101$ one has $r=1$ and
+$l<1$, giving the tie. The value $h=0$ on this path would identify
+two sites and is excluded.
+
+
+\section{A half-unit error at the midpoint}\label{sec:half}
+
+For the following fixed placement we allow two errors. Take $a=1/2$, $h=0$,
+$N=3$ and one term. In the notation of \cite[\S1.2]{ATG}, take
+$b=q=1$. Require a decomposition
+\begin{equation}\label{eq:half}
+ D_3=Z+G+L,\qquad Z\in(\tfrac12\Z)^{3\times3\times3},\qquad
+ G\in(2\Z)^{3\times3\times3},\qquad \|L\|_F\le\tfrac12 ,
+\end{equation}
+where $Z$ is the output of a wire product under the same complex
+linear maps as before. The size of $G$ is unrestricted. The norm is
+the square root of the sum of the squared absolute entries. The
+absolute budget $1/2$ is the relative budget $1/(2\sqrt3)$.
+The entry condition applies to $Z$ itself and places no separate
+condition on the local matrices.
+
+\begin{theorem}\label{thm:half}
+The minimum cost under \eqref{eq:half} is
+$\tfrac12\log 6<\log 3$. The exact cost with $G=L=0$ is $\log 3$.
+\end{theorem}
+
+\begin{proof}
+The exact value follows from Theorem~\ref{thm:blocks} with $m=1$
+and $K=3$. Write $e_{ijk}=e_i\otimes e_j\otimes e_k$. For the upper
+bound under \eqref{eq:half}, take
+\begin{align*}
+ Z&=(e_1-2e_2)\otimes
+       (e_1\otimes e_1-\tfrac12 e_2\otimes e_2)+e_{333},\\
+ G&=2e_{211},\qquad L=\tfrac12 e_{122}.
+\end{align*}
+Expanding verifies $Z+G+L=D_3$ and the norm budget is attained.
+Use $(x,y,z)=(2,3,1)$. At $A$ send the two basis vectors to
+$e_1-2e_2$ and $e_3$. At $B$ keep the basis. At $C$ send the
+basis vectors for $(1,1),(1,2),(2,3)$ to $e_1,-e_2/2,e_3$,
+respectively, and all others to zero.
+
+For the lower bound, \eqref{eq:half} makes $L$ half-integral. The norm bound
+allows at most one nonzero entry, of value $\pm1/2$. In the
+flattenings at $A$ and $B$ respectively, select the three columns
+on which the other two indices agree. These square matrices are
+\[
+ U_{ij}=Z_{ijj},\qquad V_{ij}=Z_{jij}\qquad(i,j\in[3]).
+\]
+In each matrix the contribution from $D_3-G$ has odd diagonal and
+even off-diagonal entries. Its determinant is odd, since only the
+identity permutation contributes an odd product. If the exceptional
+entry of $L$ occurs in this matrix, delete its row and the column
+of the same index. The resulting principal minor of order two
+still has odd determinant. Both flattening ranks are therefore
+at least two.
+
+An exceptional tensor entry at $(i,j,k)$ can affect both matrices
+only if $j=k$ and $i=k$. In this case it is diagonal in each matrix.
+Doubling the affected row in each gives an integer matrix with
+odd diagonal and even off-diagonal entries, hence full rank.
+In every other case at least one of the two matrices is unaffected
+and has full rank. Thus the product of the two flattening ranks
+is at least six. The input dimensions imply $(xz)(yz)\ge6$, so
+\[
+ c=\tfrac12\log\big((xz)(yz)\big)\ge\tfrac12\log6.
+\]
+The indicated widths attain this value, and $6<9$ makes the saving
+strict.
+\end{proof}
+
+\section*{Scope and verification}
+The ordered partition theorem concerns exact sums with a maximum
+cost constraint. The last two sections concern one restriction each.
+Only Section~\ref{sec:half} permits errors, at its stated parameters.
+In particular the two rank tests there share one error tensor.
+We use no general comparison theorem for simultaneous errors.
+
+The accompanying proof-status table gives the corresponding Lean
+statements and the conversion between natural and binary logarithms.
+The recorded semantic checks are provisional and come from one AI
+model family. Independent peer review remains outstanding. No
+exhaustive priority search has been made.
+
+\medskip
+\noindent\textit{Draft disclosure.}
+AI systems participated in topic selection, mathematical derivations,
+Lean formalization, checking and drafting. Authorship and the final
+allocation of contributions await human confirmation.
+
+\begin{thebibliography}{KMZ}
+\bibitem[KMZ]{KMZ}
+S.~Kopparty, G.~Moshkovitz and J.~Zuiddam,
+\emph{Geometric rank of tensors and subrank of matrix multiplication},
+35th Computational Complexity Conference (CCC 2020), LIPIcs
+\textbf{169} (2020), 35:1--35:21.
+\href{https://doi.org/10.4230/LIPIcs.CCC.2020.35}{doi:10.4230/LIPIcs.CCC.2020.35}.
+
+\bibitem[ATG]{ATG}
+OpenAI, \href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{\emph{Arithmetic tensor geometry}}, preprint, December 2026.
+\end{thebibliography}
+\end{document}

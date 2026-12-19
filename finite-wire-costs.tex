@@ -1,0 +1,668 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.18in,textheight=8.86in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{174C6D}
+\definecolor{wire}{HTML}{006E70}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\one}{\mathbf 1}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[1]
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\usepackage{tikz}
+\hypersetup{pdftitle={Finite wire costs for a shared index near collinearity},
+  pdfauthor={},pdfsubject={Exact complex tensor restrictions on three and four Euclidean sites}}
+\title[Finite wire costs near collinearity]{Finite wire costs for a shared index\\ near collinearity}
+\date{Working draft, December 2026}
+\keywords{Tensor restriction, subrank, Euclidean geometry, wire cost, diagonal tensor}
+\begin{document}
+\begin{abstract}
+How much weighted wire length does it take to share one label among
+several sites in the plane? We minimize over positive integer wire
+dimensions and one exact complex linear restriction. For a triangle
+of base one and height $h$, the minimum per bit converges uniformly
+on bounded height ranges to the half-perimeter of the convex hull.
+After division by the increase in half-perimeter from $h=0$, the
+increase in cost per bit tends to $1$ if the number of copies tends
+to infinity first and to $2$ in the reverse order. At four sites,
+moving a point into the convex hull can decrease the minimum to first
+order while the half-perimeter stays constant. Both effects follow
+from a rank estimate for a wire joining two nearly saturated sites.
+\end{abstract}
+\maketitle
+
+\section{Two ways to approach a line}\label{sec:start}
+
+Place three sites on a line, one between the other two. A label can
+be shared by sending it along the two short segments and checking at
+the middle site that the incoming labels agree. When the middle site
+moves a small distance off the line, this construction pays twice the
+increase in the half-perimeter of the triangle, per bit. Can a wire
+between the endpoints reduce that factor? The answer depends on
+whether we fix the size of the label before moving the site.
+
+\subsection{The optimization problem}
+We use the wire model of \cite[\S\S1.1--1.2]{ATG}.
+Let $P=(P_1,\ldots,P_k)$ be distinct points of the Euclidean plane,
+where $k=3$ or $4$. Put $[N]=\{1,\ldots,N\}$. The target at the $k$
+sites is
+\[
+  D_k(N)=\sum_{j=1}^N e_j^{\otimes k}\in(\C^N)^{\otimes k}.
+\]
+A wire of integer width $w\ge1$ between two sites places $\sum_{s=1}^w e_s\otimes e_s$
+there. Take the tensor product of the wires and group all factors at
+each site. In one \emph{exact restriction}, a linear map over $\C$ at
+each site acts jointly on its local factors, with output in $\C^N$.
+The tensor product of these maps must send the input to $D_k(N)$.
+No auxiliary sites are allowed. Missing wires have width one. A
+common relabeling of the pairs of indices at both ends merges parallel
+wires by multiplying their widths.
+
+Write $d_{ij}=|P_i-P_j|$ and use binary logarithms throughout. We study
+\begin{equation}\label{eq:problem}
+  F_N(P)=\min_{w\ \mathrm{feasible}} \cost_P(w),
+  \qquad \cost_P(w)=\sum_{i<j}d_{ij}\log w_{ij},
+  \qquad w_{ij}\in\Z_{\ge1}.
+\end{equation}
+A path through the sites, with width $N$ on each successive edge,
+is feasible. At internal sites send $e_i\otimes e_j$ to
+$\one_{i=j}e_i$ and at the ends preserve the labels. This bounds
+the minimum from above. Since every $d_{ij}$ is positive, only
+finitely many width tuples satisfy this cost bound. Thus the minimum
+exists even though the maps vary continuously. Claims of uniqueness
+below concern merged widths alone.
+
+Let $\Delta(P)$ be half the perimeter of the convex hull, with the
+length of a segment as its value on a segment. We first compare
+$F_N(P)/\log N$ for $N\ge2$ with $\Delta(P)$, then compare their changes under
+motion of one site.
+
+\subsection{Three sites}
+Take $A=(0,0)$, $B=(1,0)$ and $C=(a,h)$ with $0<a<1$.
+Use the notation
+\[
+ l=\sqrt{a^2+h^2},\quad r=\sqrt{(1-a)^2+h^2},\quad
+ \mu=\min(a,1-a),\quad
+ \delta=\frac{l+r-1}{2},\quad \Delta=1+\delta .
+\]
+Write $F_N(a,h)$ for \eqref{eq:problem} in this configuration.
+Fix an integer $d\ge2$. The target $D_3(d)^{\otimes n}$ becomes
+$D_3(d^n)$ by using the same word ordering at the three sites.
+For $n\ge1$ let $N=d^n$, $T=\log N=n\log d$, and put
+\begin{equation}\label{eq:J}
+ f_n(h)=\frac{F_N(a,h)}{T},\qquad
+ J_n(h)=\frac{F_N(a,h)-F_N(a,0)}{\delta(a,h)T}
+       \quad (h\ne0).
+\end{equation}
+Here $\delta(a,h)>0$ for $h\ne0$. The cost per copy is $(\log d) f_n(h)$.
+
+\begin{theorem}[The two orders of limits]\label{thm:triangle}
+For every $n\ge1$ we have $f_n(0)=1$. For every finite $H\ge0$,
+\begin{equation}\label{eq:strip}
+ 0\le f_n(h)-\Delta(a,h)\le \frac{18(1+H)}{\sqrt T}
+ \qquad(0<a<1,\ |h|\le H).
+\end{equation}
+Fix $a\in(0,1)$. For each fixed $h\ne0$, $J_n(h)\to1$ as $n\to\infty$.
+For each fixed $n\ge1$, $J_n(h)=2$ whenever
+$0<\delta(a,h)\le\mu/(20N)$. In particular,
+\begin{equation}\label{eq:orders}
+ \lim_{h\to0}\lim_{n\to\infty}J_n(h)=1,\qquad
+ \lim_{n\to\infty}\lim_{h\to0}J_n(h)=2.
+\end{equation}
+The corresponding limits of $(f_n(h)-1)/h^2$ are
+$1/(4a(1-a))$ and $1/(2a(1-a))$, respectively.
+\end{theorem}
+
+The interval in the finite statement is sufficient. For the midpoint
+we will also give a sequence outside this interval on which the value
+is exactly $2$ from the sixteenth copy onward.
+
+\subsection{Four sites}
+Fix $N\ge2$ and $0<v\le1/(6\sqrt N)$. Let
+\begin{equation}\label{eq:moving}
+ P(u)=\big((0,0),(1,u),(2,v),(3,0)\big),
+ \qquad F(u)=F_N(P(u)),\quad \Delta_4(u)=\Delta(P(u)).
+\end{equation}
+The moving point is on the bottom edge at $u=0$.
+
+\begin{theorem}[Motion across an edge]\label{thm:four}
+For $|u|\le v/2$, put $s(t)=\sqrt{1+t^2}$. Then
+\begin{equation}\label{eq:motion-cost}
+ F(u)=\big[s(u)+s(v-u)+s(v)\big]\log N .
+\end{equation}
+The only minimizing merged widths are $N$ on $12,23,34$ and
+one on $13,24,14$. The half-perimeter is constant for $0\le u\le v/2$.
+At the boundary,
+\begin{equation}\label{eq:two-derivatives}
+ \Delta_4'(0)=0,\qquad F'(0)=-\frac{v}{\sqrt{1+v^2}}\log N<0 .
+\end{equation}
+Consequently $F(u)<F(0)$ for all sufficiently small positive $u$,
+even though the convex hull is unchanged.
+\end{theorem}
+
+The theorem fixes $N$ and $v$ before varying $u$. The allowed range
+of $v$ shrinks with $N$. On the outward side the half-perimeter
+increases quadratically. The wire cost has a positive first-order
+term in the distance moved.
+
+\subsection{Relation to earlier bounds}
+For a fixed placement and a fixed product $Y$ of shared indices, the
+per-copy lower bound in \cite[Corollary~1.2]{ATG} applies to a broader
+approximation model. In that setting $Y^{\otimes n}=Z_n+G_n+L_n$,
+with $Z_n$ entrywise in $2^{-b_n}\Z$ and $G_n$ entrywise in
+$2^{q_n}\Z$, where $b_n\ge0$ and $q_n\ge1$ are integers. If
+$b_n/q_n\to0$ and $\|L_n\|_F/\|Y\|_F^n\to0$, and $Z_n$ is a sum of
+$2^{o(n)}$ restrictions of wire products, the largest input cost is
+at least $n w(Y)-o(n)$. Each shared index contributes its
+half-perimeter times its number of bits to $w(Y)$. The entry condition
+on $Z_n$ concerns the sum. For our one shared index, $w(Y)=\Delta(P)\log d$
+and $\|D_k(d)\|_F=\sqrt d$. The fixed-placement bound alone does not
+control the difference quotient in \eqref{eq:J}.
+
+We impose $G_n=L_n=0$ and use one wire product throughout. We give
+direct proofs, including a quantitative version of the coordinate
+restriction of \cite[\S5.1]{Euc}, also used in \cite[Lemma~4.3]{ATG}.
+The lower bounds allow arbitrary complex linear maps. Neither the
+two-error estimate nor the angle estimate of \cite[Theorems~8.1
+and~8.3]{ATG} is a premise.
+
+On three sites the wire tensor is a matrix multiplication tensor.
+Kopparty, Moshkovitz and Zuiddam \cite[Theorem~17]{KMZ} compute
+its geometric rank and border subrank. Subrank asks for the largest
+exact diagonal, whereas border subrank allows a limit of restrictions.
+The distinction matters here. For example, their formula gives border
+subrank $2m-1$ for widths $(m,m,2)$, $m\ge2$. In that family,
+Proposition~\ref{prop:gap} below forces $N\le10(4m-2N)$ for an
+exact diagonal of size $N$. The proof uses simultaneous compression
+of matrix slices. We make no claim of priority based on this comparison.
+
+
+\section{A rank obstruction at the endpoints}\label{sec:gap}
+
+Let $x,y,z$ denote the widths on $AC,BC,AB$, respectively. Up to
+a permutation of the local basis at $B$, the input in site order
+$A,B,C$ is
+\begin{equation}\label{eq:W}
+ W(x,y,z)=
+ \sum_{\alpha=1}^{x}\sum_{\beta=1}^{y}\sum_{s=1}^{z}
+ e_{\alpha s}\otimes e_{\beta s}\otimes e_{\alpha\beta}.
+\end{equation}
+Call $(x,y,z)$ feasible if it admits an exact restriction to
+$D_3(N)$. Each one-site flattening of the target has rank $N$.
+A flattening is the matrix obtained by taking the indicated site as
+the row index and the remaining sites as the column index. Local
+linear maps cannot increase its rank. Thus
+\begin{equation}\label{eq:cuts}
+ xz\ge N,\qquad yz\ge N,\qquad xy\ge N .
+\end{equation}
+If $z\ge2$, the first two dimensions cannot both be close to $N$.
+To see why, slice at $C$. The same $z$-dimensional factor occurs in
+every slice. Its matrix algebra acts on both sides, but the target
+slices are all diagonal.
+
+\begin{lemma}\label{lem:approx}
+Suppose $R\in\C^{N\times N}$ and $\rk[R,D]\le b$ for every diagonal
+$D$, where $[R,D]=RD-DR$. Then there is a diagonal $D_0$ with
+$\rk(R-D_0)\le3b$. If $R'$ satisfies the same hypothesis, then
+$\rk[R,R']\le7b$.
+\end{lemma}
+
+\begin{proof}
+Choose a nonsingular square submatrix $M=R_{I,J}$ of maximum order
+$k$ among those with $I\cap J=\varnothing$. If there is no positive
+such order, $R$ is diagonal. Otherwise the coordinate projection onto
+$J$ has commutator with $R$ whose $I,J$ block is $M$, so $k\le b$.
+Set
+\[
+ B_0=R_{:,J}M^{-1}R_{I,:},\qquad E=R-B_0 .
+\]
+Then $\rk B_0\le k$, and $E$ vanishes in rows $I$ and columns $J$.
+For distinct $i,j$ outside $I\cup J$, append row $i$ and column $j$
+to $M$. The new determinant is $\det(M)E_{ij}$ by the Schur
+complement formula. It vanishes by maximality of $k$. After removing
+the diagonal $D_0$ of $E$, all nonzero entries lie in rows $J$ or
+columns $I$. Splitting off those rows first bounds the remaining
+rank by $k+k$. Thus $\rk(R-D_0)\le3k$. The same conclusion holds
+with $D_0=R$ in the diagonal case. Finally,
+\[
+ \rk[R,R']\le \rk[D_0,R']+2\rk(R-D_0)\le b+6b .
+ \qedhere
+\]
+\end{proof}
+
+\begin{proposition}[Endpoint dimension gap]\label{prop:gap}
+For a feasible triple with $z\ge2$, set $p=xz-N$ and $q=yz-N$.
+Then
+\begin{equation}\label{eq:gap}
+ N\le10(p+q).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $A_0$ be the $N$ by $xz$ matrix of the map at $A$ and $B_0$ the
+$yz$ by $N$ transpose of the map at $B$. All transposes are ordinary
+transposes, since the contractions are bilinear. For every covector
+$t=(t_i)$ at the output of $C$, contracting \eqref{eq:W} gives
+\begin{equation}\label{eq:slice}
+ F_t=M_t\otimes I_z,\qquad A_0 F_t B_0=D_t:=\diag(t).
+\end{equation}
+Here $(M_t)_{\alpha\beta}$ is the value of $t$ on the image of
+$e_{\alpha\beta}$ at $C$. In particular $A_0,B_0$ are fixed for
+all $t$. Conversely, knowing \eqref{eq:slice} on the coordinate
+covectors determines a map at $C$ by using the entries of these
+$N$ matrices as its rows. This recovers the full tensor identity.
+
+Let $U=F_{\one}B_0$ and $V=A_0 F_{\one}$. Then $A_0U=VB_0=I_N$.
+The projections $UA_0$ and $B_0V$ have rank $N$, so the complementary
+projections have ranks $p,q$. For $H\in\C^{z\times z}$ set
+\[
+ T_H=I_x\otimes H,\qquad S_H=I_y\otimes H,\qquad
+ R_H=A_0T_HU=VS_HB_0 .
+\]
+The last equality follows from $T_HF_t=F_t S_H$. Using the two
+expressions for $R_H$ in the two products gives
+\[
+ [R_H,D_t]
+ =A_0T_H(UA_0-I)F_tB_0+A_0F_t(I-B_0V)S_HB_0 .
+\]
+Its rank is at most $b=p+q$. Since $t$ ranges over all covectors,
+Lemma~\ref{lem:approx} gives $\rk[R_H,R_J]\le7b$ for every $H,J$.
+The defect of multiplication satisfies
+\[
+ R_H R_J-R_{HJ}=A_0T_H(UA_0-I)T_JU .
+\]
+This has rank at most $p$. Reversing $H,J$ and subtracting shows
+that $\rk R_{[H,J]}\le7b+2p$, by linearity in the subscript.
+
+Take $H=\diag(1,\ldots,z)$ and $J e_i=e_{i+1}$, with indices
+cyclically ordered. The commutator is a weighted cyclic shift with
+weights $1,\ldots,1,1-z$, all nonzero. Hence $T_{[H,J]}$ is invertible.
+As $U$ is injective and $\dim\ker A_0=p$, we have
+\[
+ N-p\le \rk(A_0T_{[H,J]}U)=\rk R_{[H,J]}\le7b+2p .
+\]
+Thus $N\le7b+3p\le10b$.
+\end{proof}
+
+\begin{corollary}\label{cor:log}
+For a feasible triple put
+\[
+ e_A=\log(xz/N),\qquad e_B=\log(yz/N),\qquad E=e_A+e_B .
+\]
+Then $e_A,e_B\ge0$ and $\log z\le6NE$. If $z\ge2$ then
+$E\ge\log(11/10)>1/8$.
+\end{corollary}
+
+\begin{proof}
+For $z=1$ the first assertions follow from \eqref{eq:cuts}.
+For $z\ge2$, \eqref{eq:gap} gives
+\[
+ 2^E=(1+p/N)(1+q/N)\ge1+(p+q)/N\ge11/10 .
+\]
+Since $(11/10)^8>2$, we obtain $E>1/8$. Also $xy\ge N$ gives
+$2\log z\le E+\log N$. Using $\log N\le N$ and $N\ge1$ yields
+$2\log z\le E+8NE\le12NE$.
+\end{proof}
+
+
+\section{The finite price of a triangle}\label{sec:triangle}
+
+\begin{lemma}[An exact coordinate restriction]\label{lem:extraction}
+For each integer $N\ge2$ there is an integer $s\ge1$ such that
+$W(s,s,s)$ restricts to $D_3(N)$ and
+\begin{equation}\label{eq:extract}
+  2\log s\le T+18\sqrt T,\qquad T=\log N .
+\end{equation}
+The local maps may each keep a set of basis vectors, relabel them
+injectively, and send the remaining vectors to zero.
+\end{lemma}
+
+\begin{proof}
+First let $M$ be a positive integer, $s=3M$, and let $B_*\subset[M]$
+contain no nonconstant three-term arithmetic progression. In
+\eqref{eq:W} name the edge labels so that the sites see $(i,j)$,
+$(j,k)$ and $(i,k)$. Following \cite[\S5.1]{Euc}, keep respectively
+the pairs satisfying
+\[
+  j-i\in B_*,\qquad k-j\in B_*,\qquad k-i\in 2B_*,
+\]
+where $2B_*=\{2b:b\in B_*\}$. The mean of the first two differences
+lies in $B_*$, so the differences coincide. Each surviving pair
+determines the whole triple. At least $M|B_*|$ triples survive, since
+$i\in[M]$ and $b\in B_*$ give $(i,i+b,i+2b)\in[s]^3$. Select any
+$N$ of the surviving triples once $M|B_*|\ge N$. At each site keep
+only their pairs and use a common numbering by $[N]$. Deleting pairs
+cannot introduce a new triple, and the uniqueness just proved
+prevents any selected pair from belonging to an unselected survivor.
+
+For completeness we give the size calculation for the sphere
+construction of Behrend \cite{Behrend}. Take
+\[
+ k_0=\ceil{\sqrt T}+1,\quad
+ p=\max\!\left\{1,\ceil{\frac{T-k_0+\log k_0}{2k_0-2}}\right\},
+ \quad b_0=2^p,\quad M=(2b_0)^{k_0}.
+\]
+In $\{0,\ldots,b_0-1\}^{k_0}$ there are at most $k_0 b_0^2$ possible
+squared norms. Choose a largest level set, encode its vectors as
+base-$2b_0$ integers, and add one to each integer. This gives a set
+$B_*\subset[M]$ of size at least $b_0^{k_0-2}/k_0$. An equality
+of the form $a+c=2b$ cancels the added ones and has no carries on
+either side. The corresponding middle vector is the midpoint of two
+vectors on the same sphere. Its squared norm is smaller by one
+quarter of their squared distance unless the two vectors coincide.
+
+Now $\log(M|B_*|)\ge k_0+(2k_0-2)p-\log k_0\ge T$.
+Since $\log k_0\le k_0$ and $k_0-1\ge\sqrt T$, we have
+$p\le1+\sqrt T/2$. Using $k_0\le\sqrt T+2$ and $T\ge1$ gives
+\[
+ 2\log s=2\log3+2k_0(1+p)
+ \le T+6\sqrt T+8+2\log3\le T+18\sqrt T .
+ \qedhere
+\]
+\end{proof}
+
+
+\begin{proposition}\label{prop:triangle}
+For $N\ge2$, $0<a<1$ and $h\in\R$, we have
+\begin{equation}\label{eq:squeeze}
+ \Delta T\le F_N(a,h)
+ \le\min\{(1+2\delta)T,\ \Delta(T+18\sqrt T)\}.
+\end{equation}
+If $0\le\delta\le\mu/(20N)$, then $F_N(a,h)=(1+2\delta)T$,
+and every minimizing triple is $(N,N,1)$.
+\end{proposition}
+
+\begin{proof}
+The first upper bound uses the path $A,C,B$. In the second use
+Lemma~\ref{lem:extraction} and $(1+l+r)\log s=2\Delta\log s$.
+For the lower bound the cost of any feasible triple can be written
+in terms of the three cuts as
+\[
+ c=l\log x+r\log y+\log z
+   =(l-\delta)\log(xz)+(r-\delta)\log(yz)+\delta\log(xy).
+\]
+The triangle inequalities make all three coefficients nonnegative.
+They sum to $\Delta$, so \eqref{eq:cuts} gives $c\ge\Delta T$.
+
+For the last assertion, compare $c$ directly with the path cost.
+With the notation of Corollary~\ref{cor:log},
+\begin{align}
+ c-(l+r)T
+   &=l e_A+r e_B-2\delta\log z \notag\\
+   &\ge(\mu-12N\delta)(e_A+e_B).\label{eq:path-gap}
+\end{align}
+The coefficient is at least $2\mu/5>0$ in the stated range.
+Equality requires $e_A=e_B=0$, hence $\log z=0$ by the corollary.
+This forces $x=y=N$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:triangle}]
+At $h=0$ the two bounds in \eqref{eq:squeeze} agree at $T$.
+For $|h|\le H$, the inequalities $l\le a+|h|$ and
+$r\le1-a+|h|$ give $\Delta\le1+H$. Dividing \eqref{eq:squeeze}
+by $T$ proves \eqref{eq:strip}. For fixed $h\ne0$ we have
+\begin{equation}\label{eq:large}
+ 1\le J_n(h)\le 1+\frac{18\Delta}{\delta\sqrt T}.
+\end{equation}
+Here $T=n\log d\to\infty$, so the inner limit in the first order
+is $1$ at every nonzero height. For fixed $n$, continuity of
+$\delta$ at zero and Proposition~\ref{prop:triangle} instead give
+$J_n(h)=2$ on a punctured neighborhood of zero. This proves
+\eqref{eq:orders} without any interchange of limits.
+
+For $b>0$, rationalizing twice gives
+\begin{equation}\label{eq:remainder}
+ 0\le \frac{h^2}{2b}-\big(\sqrt{b^2+h^2}-b\big)
+ =\frac{h^4}{2b(\sqrt{b^2+h^2}+b)^2}
+ \le\frac{h^4}{8b^3}.
+\end{equation}
+Taking $b=a,1-a$ yields
+\[
+ 0\le\frac{h^2}{4a(1-a)}-\delta(a,h)
+ \le\frac{h^4}{16}\left(\frac1{a^3}+\frac1{(1-a)^3}\right).
+\]
+The remainder is uniform for $a$ in compact subintervals of $(0,1)$.
+Finally $(f_n(h)-1)/h^2=J_n(h)\delta(a,h)/h^2$.
+The asserted coefficients follow by taking the limits in the
+indicated orders.
+\end{proof}
+
+\subsection{A simultaneous limit at the midpoint}
+At $a=1/2$, the two sloping edges have common length $l=1/2+\delta$.
+If a feasible cost is at most $2lT$, then $xy\ge N$ implies
+$\log z\le lT$. For $z\ge2$, Corollary~\ref{cor:log} gives
+\[
+ c-2lT=l(e_A+e_B)-2\delta\log z
+ \ge l\big(\log(11/10)-2\delta T\big).
+\]
+Consequently the path is uniquely optimal in merged widths as soon
+as $2\delta T<\log(11/10)$. Indeed, this inequality rules out $z\ge2$
+and \eqref{eq:cuts} then forces $x,y\ge N$.
+
+\begin{corollary}\label{cor:path}
+Take $a=1/2$, $d=2$, $\delta_n=2^{-n/2}$ and
+$h_n=\sqrt{\delta_n+\delta_n^2}$. For every integer $n\ge16$,
+\[
+ F_{2^n}(1/2,h_n)=(1+2\delta_n)n,\qquad J_n(h_n)=2 .
+\]
+The unique minimizing widths are $(2^n,2^n,1)$.
+\end{corollary}
+
+\begin{proof}
+The common length is $\sqrt{1/4+h_n^2}=1/2+\delta_n$, so
+$\delta(1/2,h_n)=\delta_n$. Here $T=n$ and $2n\,2^{-n/2}=1/8$
+at $n=16$. The ratio of consecutive terms is $(n+1)/(n\sqrt2)<1$
+for $n\ge16$. Since $1/8<\log(11/10)$, the preceding criterion applies.
+\end{proof}
+
+This starting index is sufficient. The estimate \eqref{eq:large}
+also gives $J_n(h_n)\to1$ when $h_n\to0$, $h_n\ne0$ eventually,
+and $\delta(a,h_n)\sqrt T\to\infty$. These two calculations leave
+an interval of rates at which they do not determine the optimum.
+
+
+\section{Four sites and a moving hull}\label{sec:four}
+
+Fix an ordering of four distinct sites. Let $d_i=d_{i,i+1}$,
+$D=d_1+d_2+d_3$, and $\sigma=\min_i d_i$. For a nonconsecutive
+pair define the saving in length by
+\[
+ b_{ij}=\sum_{k=i}^{j-1}d_k-d_{ij}\quad(j\ge i+2),\qquad
+ B=\max\{b_{13},b_{24},b_{14}\}.
+\]
+All these savings are nonnegative.
+
+\begin{proposition}[Optimality of the ordered path]\label{prop:four}
+For $N\ge2$, if $B<\sigma/(12N)$, then
+$F_N(P)=D\log N$. Among feasible inputs, equality holds precisely
+when the successive widths are $N,N,N$ and all other widths are one.
+\end{proposition}
+
+\begin{proof}
+For a feasible input with widths $w_{ij}$ put
+\[
+ R_k=\prod_{i\le k<j} w_{ij},\qquad e_k=\log(R_k/N)
+ \quad(k=1,2,3).
+\]
+The cut after site $k$ flattens the input to a matrix of rank $R_k$.
+Indeed the crossing factors together give an identity matrix of
+that size, and the two sides also carry fixed nonzero local vectors.
+The target has rank $N$ on each cut, so $e_k\ge0$.
+
+Group the sites before an internal site $v$ into one party, keep
+$v$ alone and group the later sites into a third party. Compose the
+maps on each side with the map retaining only equal output labels
+and identifying $e_j^{\otimes r}$ with $e_j$ on $r$ grouped sites.
+The target becomes $D_3(N)$. Internal wires supply fixed vectors
+that can be inserted into the grouped maps. This produces a necessary
+three-site test for any four-site restriction. Its widths from the
+left and right groups to $v$ and across $v$ are, respectively,
+\[
+\begin{array}{c|ccc}
+ v & x & y & z_v\\ \hline
+ 2 & w_{12} & w_{23}w_{24} & w_{13}w_{14}\\
+ 3 & w_{13}w_{23} & w_{34} & w_{14}w_{24}
+\end{array}
+\]
+Thus $xz_v=R_{v-1}$ and $yz_v=R_v$. By Corollary~\ref{cor:log},
+\[
+ \log w_{13}+\log w_{24}+\log w_{14}
+ \le\log z_2+\log z_3
+ \le6N(e_1+2e_2+e_3)\le12N\sum_{k=1}^3 e_k .
+\]
+Charge each edge for all successive gaps it crosses, then
+subtract the saving on each nonconsecutive edge. This gives
+\begin{align*}
+ \cost_P(w)-D\log N
+ &=\sum_{k=1}^3 d_k e_k-\sum_{j\ge i+2} b_{ij}\log w_{ij}\\
+ &\ge(\sigma-12NB)\sum_{k=1}^3 e_k .
+\end{align*}
+The hypothesis makes the coefficient positive. The path construction
+attains zero excess. Any equality requires $e_1=e_2=e_3=0$,
+hence $z_2=z_3=1$. The three cut products now give precisely the
+claimed successive widths.
+\end{proof}
+
+
+\begin{figure}[b]
+\centering
+\begin{tikzpicture}[x=1.90cm,y=1.68cm,font=\small,
+  site/.style={circle,fill=black,inner sep=1.60pt},
+  hull/.style={fill=ink!6,draw=ink!80,line width=.65pt},
+  route/.style={draw=wire,line width=1.45pt,line join=round}]
+\begin{scope}
+ \coordinate (a) at (0,0);
+ \coordinate (b) at (1,-.35);
+ \coordinate (c) at (2,1);
+ \coordinate (d) at (3,0);
+ \path[hull] (a)--(b)--(d)--(c)--cycle;
+ \draw[gray,dashed] (a)--(d);
+ \draw[route] (a)--(b)--(c)--(d);
+ \node[site,label=left:$P_1$] at (a) {};
+ \node[site,label=below:$P_2$] at (b) {};
+ \node[site,label=above:$P_3$] at (c) {};
+ \node[site,label=right:$P_4$] at (d) {};
+ \node at (1.5,-.98) {$u<0$};
+\end{scope}
+\begin{scope}[xshift=7.44cm]
+ \coordinate (a) at (0,0);
+ \coordinate (b) at (1,.27);
+ \coordinate (c) at (2,1);
+ \coordinate (d) at (3,0);
+ \path[hull] (a)--(d)--(c)--cycle;
+ \draw[route] (a)--(b)--(c)--(d);
+ \node[site,label=left:$P_1$] at (a) {};
+ \node[site] at (b) {};
+ \draw[thin] (1,.19)--(1,-.19) node[below] {$P_2$};
+ \node[site,label=above:$P_3$] at (c) {};
+ \node[site,label=right:$P_4$] at (d) {};
+ \node at (1.5,-.98) {$0<u<v/2$};
+\end{scope}
+\end{tikzpicture}
+\caption{The heavy path remains optimal on both sides of the crossing.
+The shading shows the convex hull. The dashed segment on the left
+becomes a hull edge on the right. Vertical distances are exaggerated.}
+\label{fig:crossing}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:four}]
+For the points in \eqref{eq:moving}, $\sigma\ge1$. Each chord is
+at least as long as its horizontal projection, and each successive
+edge has length at least one. Since $\sqrt{1+t^2}\le1+t^2/2$,
+\begin{equation}\label{eq:region}
+ B\le D-3
+ \le\frac{u^2+(v-u)^2+v^2}{2}
+ \le\frac{7v^2}{4}\le\frac{7}{144N}<\frac{\sigma}{12N}.
+\end{equation}
+Proposition~\ref{prop:four} proves \eqref{eq:motion-cost} and the
+width assertion. Differentiating the displayed cost with $v,N$
+fixed gives the derivative in \eqref{eq:two-derivatives}.
+
+The vertical section of the triangle $P_1P_3P_4$ at the first
+coordinate $1$ is exactly $[0,v/2]$ in the second coordinate.
+Thus for $0\le u\le v/2$,
+\[
+ \Delta_4(u)=\Delta_4(0)=\tfrac12\left(3+\sqrt{4+v^2}+s(v)\right).
+\]
+For $u<0$, $P_2$ lies below the base. Each line through $P_1P_2$
+or $P_2P_4$ has the other two vertices above it, and $P_2$ lies
+below both upper supporting lines. The base is therefore replaced
+by $P_1P_2$ and $P_2P_4$ as in Figure~\ref{fig:crossing}. It follows
+that
+\[
+ \Delta_4(u)-\Delta_4(0)=
+ \tfrac12\big(\sqrt{1+u^2}+\sqrt{4+u^2}-3\big).
+\]
+Applying \eqref{eq:remainder} with $b=1,2$ shows that the absolute
+difference between this expression and $3u^2/8$ is at most
+$9u^4/128$. Hence both one-sided derivatives of $\Delta_4$ vanish.
+The strict sign of $F'(0)$ gives $F(u)<F(0)$ for sufficiently small
+$u>0$ and $F(u)>F(0)$ for sufficiently small $u<0$.
+\end{proof}
+
+\section*{Scope and verification}
+The two theorems concern a single exact restriction at the specified
+sites. A useful distinction is visible in \eqref{eq:path-gap}. The
+extra dimension required by a wire can be estimated before assigning
+the Euclidean lengths. The length saving can then be compared with
+this dimension cost, even when a site crosses the boundary of the hull.
+No asymptotic upper bound for an arbitrary fixed four-site layout is
+asserted here.
+
+The accompanying proof-status table identifies the Lean declarations
+for the two theorems and Corollary~\ref{cor:path}. The direct argument
+from Proposition~\ref{prop:gap} is used here for both geometries.
+The original formal proofs of the finite path criteria use a capacity
+bound. Kernel checking applies to the formal statements. The comparison
+with this exposition is provisional. AI reviews of the correspondence have come from a
+single model family. Independent peer review remains outstanding.
+
+\medskip
+\noindent\textit{Draft disclosure.}
+AI systems participated in topic selection, mathematical derivations,
+Lean formalization, checking and drafting. Authorship and the final
+allocation of contributions await human confirmation.
+
+\begin{thebibliography}{KMZ}
+\bibitem[Beh]{Behrend}
+F.~A.~Behrend, \emph{On sets of integers which contain no three terms
+in arithmetical progression}, Proc. Natl. Acad. Sci. USA
+\textbf{32} (1946), 331--332.
+\href{https://doi.org/10.1073/pnas.32.12.331}{doi:10.1073/pnas.32.12.331}.
+
+\bibitem[KMZ]{KMZ}
+S.~Kopparty, G.~Moshkovitz and J.~Zuiddam,
+\emph{Geometric rank of tensors and subrank of matrix multiplication},
+35th Computational Complexity Conference (CCC 2020), LIPIcs
+\textbf{169} (2020), 35:1--35:21.
+\href{https://doi.org/10.4230/LIPIcs.CCC.2020.35}{doi:10.4230/LIPIcs.CCC.2020.35}.
+
+\bibitem[ATG]{ATG}
+OpenAI, \href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{\emph{Arithmetic tensor geometry}}, preprint, December 2026.
+
+\bibitem[Euc]{Euc}
+OpenAI, \href{https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/ew.tex#L121-L137}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}},
+preprint, November 2026.
+\end{thebibliography}
+\end{document}
