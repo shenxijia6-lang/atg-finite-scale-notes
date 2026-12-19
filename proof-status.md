@@ -1,6 +1,6 @@
 # Mathematical scope and Lean correspondence
 
-The two drafts number their statements separately. The tables identify the specializations used in each. The formal sources and build environment are outside this package.
+The two drafts number their statements separately. The tables identify the specializations used in each. The [Lean guide](lean/README.md) links the sources and explains how to reproduce the checks.
 
 ## Conventions and mathematical hypotheses
 
@@ -24,7 +24,7 @@ The unmerged four-site power statements specialize to any fixed $N$ by setting $
 
 For Lemma 2.1 and Proposition 2.2 see **S** `diagonal_approx`, `small_pair`, `triangle_gap`, `product_gap` and **FS** `slice_product`, `single_iff`. Lemma 3.1 uses `sieve_tensor`, `extraction` and `tensor_extract`. The final varying-height implication follows from `one_term_scale`.
 
-The paper uses the endpoint dimension gap to bound the logarithm of a bypass width in Corollary 2.3. The original Lean proofs use `Cap.bridge` with a capacity hypothesis. The implications from the slice gap to the logarithmic bound and the three-site path criterion were also checked locally. For the four-site theorem, the recorded proof uses `Maps4.gap_data`, `Four.skip_bounds` and `Four.cost_gap`. Agreement concerns the conclusions. The English derivation and the compiled proof terms can take different routes.
+The paper uses the endpoint dimension gap to bound the logarithm of a bypass width in Corollary 2.3. The original Lean proofs use `Cap.bridge` with a capacity hypothesis. The three proofs in [CheckRoute.lean](lean/CheckRoute.lean) derive the logarithmic bound and the three-site path criterion from the slice gap. For the four-site theorem, the recorded proof uses `Maps4.gap_data`, `Four.skip_bounds` and `Four.cost_gap`. Agreement concerns the conclusions. The English derivation and the compiled proof terms can take different routes.
 
 ## Supplement
 
@@ -37,6 +37,8 @@ The paper uses the endpoint dimension gap to bound the logarithm of a bypass wid
 
 ## Kernel and semantic checks
 
-Lean 4.32.1 was used with mathlib revision `520045ab14e26149ee970e2e617ca04b09bde5d6`. The integrated import closure passed fresh kernel replay. The 189 project modules in the build snapshot matched the audited sources byte for byte. A separate check compared the printed types and axiom reports of 141 selected declarations against the audited development. Their combined logical axiom set was `propext`, `Classical.choice` and `Quot.sound`. No proof placeholder or custom axiom appeared in this check. The recorded dependencies of the selected declarations avoid the tracked spectral hypotheses, including the inputs corresponding to Theorems 8.1 and 8.3 of *Arithmetic tensor geometry*, and the open question about a matching upper bound.
+Lean 4.32.1 was used with mathlib revision `520045ab14e26149ee970e2e617ca04b09bde5d6`. The original 189-module build passed fresh kernel replay and matched the audited sources byte for byte. A separate check compared the printed types and axiom reports of 141 selected declarations against the audited development. Their combined logical axiom set was `propext`, `Classical.choice` and `Quot.sound`. No proof placeholder or custom axiom appeared in this check. The recorded dependencies of the selected declarations avoid the tracked spectral hypotheses, including the inputs corresponding to Theorems 8.1 and 8.3 of *Arithmetic tensor geometry*, and the open question about a matching upper bound.
+
+The distributed [Lean project](lean/README.md) contains the 177 original modules needed by the import graph of the 141 selected declarations. Each of those modules matches the original snapshot byte for byte. The two import files and [CheckRoute.lean](lean/CheckRoute.lean) bring the build to 180 modules. In a clean project build, the printed types and axiom reports for the original selection matched the earlier check exactly. The three additional slice proofs passed the same axiom check. [Check.lean](lean/Check.lean) lists all 144 declarations.
 
 Kernel replay checks formal propositions with their stated hypotheses. The identification of those propositions with the English text is a provisional semantic check by AI systems of the same family. It does not establish independent peer review, authorship or novelty.
